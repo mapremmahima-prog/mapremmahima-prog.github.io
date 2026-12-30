@@ -78,6 +78,7 @@
   // Reveal on scroll
   const reveals = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
+    document.documentElement.classList.add('reveal-motion');
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -190,16 +191,6 @@
         );
         if (match) serviceSelect.value = match.value;
       }
-      const contact = document.getElementById('contact');
-      if (contact) {
-        contact.scrollIntoView({ behavior: 'smooth' });
-      }
-      setTimeout(() => {
-        const nameInput = document.getElementById('visitorName');
-        if (nameInput && document.activeElement !== nameInput) {
-          nameInput.focus({ preventScroll: true });
-        }
-      }, 650);
     });
   });
 
